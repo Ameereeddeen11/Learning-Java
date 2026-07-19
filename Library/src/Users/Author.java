@@ -1,23 +1,38 @@
 package Users;
 
-import Information.Birthday;
 import Information.Name;
 
-import java.awt.print.Book;
+public class Author extends Users{
+    // Declaration
+    private String title;
+    private String aboutAuthor;
 
-public class Author {
-    Name name;
-    Birthday birthday;
-    Book[] books;
-    String aboutAuthor;
-
-    Author(
+    // Author constructor
+    public Author(
             Name name,
-            Birthday birthday,
-            String aboutAuthor
+            String title,
+            String username,
+            String password
     ) {
+        super(username, password);
+        this.title = title;
         this.name = name;
-        this.birthday = birthday;
+    }
+
+    // Getters and Setters
+    public String getAboutAuthor() {
+        return aboutAuthor;
+    }
+
+    public void setAboutAuthor(String aboutAuthor) {
         this.aboutAuthor = aboutAuthor;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 }

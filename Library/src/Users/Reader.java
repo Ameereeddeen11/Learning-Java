@@ -1,20 +1,26 @@
 package Users;
 
-import Information.Birthday;
-import Information.Name;
+import java.awt.print.Book;
+import java.time.LocalDate;
 
-public class Reader {
-    Name name;
-    Birthday birthday;
-    int borrowedBook;
+public class Reader extends Users {
+    // Declaration
+    private Book[] borrowedBooks;
 
-    Reader(
-            Name name,
-            Birthday birthday,
-            int borrowedBook
+    // Author constructor
+    public Reader(
+            String username,
+            String password
     ) {
-        this.name = name;
-        this.birthday = birthday;
-        this.borrowedBook = borrowedBook;
+        super(username, password);
+    };
+
+    // Getters and Setters
+    public Book[] getBorrowedBooks() {
+        return borrowedBooks;
     }
-}
+
+    public void setBorrowedBooks(Book[] borrowedBooks) {
+        this.borrowedBooks = borrowedBooks;
+    }
+};

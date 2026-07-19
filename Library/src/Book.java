@@ -1,20 +1,77 @@
 import Users.Author;
 
-public class Book {
-    int id;
-    String name;
-    int releaseDate;
-    Author author;
+import java.time.LocalDate;
 
-    Book(
+public class Book {
+    // Declaration
+    private int id;
+    private int idLibrary;
+    private int[] idAuthors;
+    private String name;
+    private String aboutBook;
+    private LocalDate releaseDate;
+
+    // Book constructor
+    public Book(
             int id,
+            int idLibrary,
+            int[] idAuthors,
             String name,
-            int releaseDate,
-            Author author
+            LocalDate releaseDate
     ) {
         this.id = id;
+        this.idLibrary = idLibrary;
+        this.idAuthors = idAuthors;
         this.name = name;
         this.releaseDate = releaseDate;
-        this.author = author;
+    }
+
+    //Getters and Setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getIdLibrary() {
+        return idLibrary;
+    }
+
+    public void setIdLibrary(int idLabrary) {
+        this.idLibrary = idLabrary;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int[] getIdAuthors() {
+        return idAuthors;
+    }
+
+    public void setIdAuthors(int[] idAuthors) {
+        this.idAuthors = idAuthors;
+    }
+
+    public String getAboutBook() {
+        return aboutBook;
+    }
+
+    public void setAboutBook(String aboutBook) {
+        this.aboutBook = aboutBook;
+    }
+
+    public LocalDate getReleaseDate() {
+        return releaseDate;
+    }
+
+    public void setReleaseDate(LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
     }
 }
