@@ -1,4 +1,4 @@
-import Users.Author;
+package LibraryItems;
 
 import java.time.LocalDate;
 
@@ -10,6 +10,7 @@ public class Book {
     private String name;
     private String aboutBook;
     private LocalDate releaseDate;
+    private boolean isAvailable;
 
     // Book constructor
     public Book(
@@ -73,5 +74,13 @@ public class Book {
 
     public void setReleaseDate(LocalDate releaseDate) {
         this.releaseDate = releaseDate;
+    }
+
+    public boolean isAvailable() {
+        return isAvailable;
+    }
+
+    public void setAvailable(boolean available) {
+        isAvailable = available;
     }
 }
