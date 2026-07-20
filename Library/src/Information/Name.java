@@ -2,6 +2,7 @@ package Information;
 
 public class Name {
     protected String firstName;
+    protected String middleName;
     protected String lastName;
 
     public Name(
@@ -19,6 +20,14 @@ public class Name {
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
+    }
+
+    public String getMiddleName() {
+        return middleName;
+    }
+
+    public void setMiddleName(String middleName) {
+        this.middleName = middleName;
     }
 
     public String getLastName() {

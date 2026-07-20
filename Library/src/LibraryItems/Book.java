@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class Book {
     // Declaration
+    static int numberOfBooks = 0;
     private int id;
     private int idLibrary;
     private int[] idAuthors;
@@ -14,17 +15,18 @@ public class Book {
 
     // Book constructor
     public Book(
-            int id,
             int idLibrary,
             int[] idAuthors,
             String name,
             LocalDate releaseDate
     ) {
-        this.id = id;
+        numberOfBooks++;
+        this.id = numberOfBooks;
         this.idLibrary = idLibrary;
         this.idAuthors = idAuthors;
         this.name = name;
         this.releaseDate = releaseDate;
+        this.isAvailable = true;
     }
 
     //Getters and Setters

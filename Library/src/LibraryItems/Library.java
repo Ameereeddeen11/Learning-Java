@@ -115,6 +115,15 @@ public class Library {
         return null;
     }
 
+    // printing Books and Authors in Library
+    public void printBooks() {
+        System.out.println("--------------------------------------------");
+        for (Book book : books) {
+            System.out.println(book.getId() + ". " + book.getName());
+        }
+        System.out.println("--------------------------------------------");
+    }
+
     // Borrowing and returning book
     public boolean borrowBook(
             int bookID,
@@ -158,5 +167,13 @@ public class Library {
         }
         System.out.println("Book with ID: " + bookID + " wasn't found.");
         return false;
+    }
+
+    // add book
+    public void addBook(
+            Book book
+    ) {
+        this.books.add(book);
+        System.out.println("New book " + book.getName() + "was added to the Library");
     }
 }
