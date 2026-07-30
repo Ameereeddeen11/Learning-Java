@@ -1,88 +1,61 @@
 package LibraryItems;
 
+import Services.Borrowable;
+import Services.Searchable;
+import Users.Reader;
+
 import java.time.LocalDate;
 
-public class Book {
-    // Declaration
-    static int numberOfBooks = 0;
-    private int id;
-    private int idLibrary;
-    private int[] idAuthors;
-    private String name;
-    private String aboutBook;
-    private LocalDate releaseDate;
-    private boolean isAvailable;
-
+public class Book extends LibraryItem implements Borrowable, Searchable {
     // Book constructor
     public Book(
             int idLibrary,
             int[] idAuthors,
+            boolean isBorrowable,
             String name,
             LocalDate releaseDate
     ) {
-        numberOfBooks++;
-        this.id = numberOfBooks;
-        this.idLibrary = idLibrary;
-        this.idAuthors = idAuthors;
-        this.name = name;
-        this.releaseDate = releaseDate;
-        this.isAvailable = true;
+        super(
+                idLibrary,
+                idAuthors,
+                isBorrowable,
+                name,
+                releaseDate
+        );
     }
 
-    //Getters and Setters
-    public int getId() {
-        return id;
+    @Override
+    int calculateLateFee(int daysOverdue) {
+        return daysOverdue * 2;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    // This are from interface Borrowable
+    @Override
+    public boolean borrowItem(Reader reader) {
+        if (isAvailable) {
+            setAvailable(false);
+            return true;
+        }
+        return false;
     }
 
-    public int getIdLibrary() {
-        return idLibrary;
+    @Override
+    public boolean returnItem(Reader reader) {
+        if (!isAvailable) {
+            setAvailable(true);
+            return true;
+        }
+        return false;
     }
 
-    public void setIdLibrary(int idLabrary) {
-        this.idLibrary = idLabrary;
+    @Override
+    public int getMaxLoanDays() {
+        return 14;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int[] getIdAuthors() {
-        return idAuthors;
-    }
-
-    public void setIdAuthors(int[] idAuthors) {
-        this.idAuthors = idAuthors;
-    }
-
-    public String getAboutBook() {
-        return aboutBook;
-    }
-
-    public void setAboutBook(String aboutBook) {
-        this.aboutBook = aboutBook;
-    }
-
-    public LocalDate getReleaseDate() {
-        return releaseDate;
-    }
-
-    public void setReleaseDate(LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
-    }
-
-    public boolean isAvailable() {
-        return isAvailable;
-    }
-
-    public void setAvailable(boolean available) {
-        isAvailable = available;
+    // This is from interface Searchable
+    @Override
+    public boolean matchesKeyword(String keyword) {
+        return this.name.toLowerCase().contains(keyword.toLowerCase());
     }
 }

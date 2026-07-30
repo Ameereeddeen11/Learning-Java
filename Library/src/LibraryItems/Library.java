@@ -13,7 +13,7 @@ public class Library {
     private String name;
     private ArrayList<Author> authors;
     private ArrayList<Reader> readers;
-    private ArrayList<Book> books;
+    private ArrayList<LibraryItem> items;
     private Address address;
 
     // LibraryItems.Library constructor
@@ -27,7 +27,7 @@ public class Library {
         this.address = address;
 
         this.readers = new ArrayList<Reader>();
-        this.books = new ArrayList<Book>();
+        this.items = new ArrayList<LibraryItem>();
         this.authors = new ArrayList<Author>();
     }
 
@@ -72,14 +72,14 @@ public class Library {
         this.readers = readers;
     }
 
-    public ArrayList<Book> getBooks() {
-        return books;
+    public ArrayList<LibraryItem> getBooks() {
+        return items;
     }
 
     public void setBooks(
-            ArrayList<Book> books
+            ArrayList<LibraryItem> books
     ) {
-        this.books = books;
+        this.items = books;
     }
 
     public Address getAddress() {
@@ -118,8 +118,8 @@ public class Library {
     // printing Books and Authors in Library
     public void printBooks() {
         System.out.println("--------------------------------------------");
-        for (Book book : books) {
-            System.out.println(book.getId() + ". " + book.getName());
+        for (LibraryItem item : items) {
+            System.out.println(item.getId() + ". " + item.getName());
         }
         System.out.println("--------------------------------------------");
     }
@@ -129,17 +129,17 @@ public class Library {
             int bookID,
             Reader reader
     ) {
-        for (Book book : this.books) {
-            if (book.getId() == bookID) {
-                if (book.isAvailable()) {
-                    book.setAvailable(false);
-                    reader.borrowBook(book);
+        for (LibraryItem item : this.items) {
+            if (item.getId() == bookID) {
+                if (item.isAvailable()) {
+                    item.setAvailable(false);
+                    reader.borrowBook(item);
 
                     // Message for user
-                    System.out.println("Book " + book.getName() + " was borrowed successfully reader: " + reader.getUsername());
+                    System.out.println("Book " + item.getName() + " was borrowed successfully reader: " + reader.getUsername());
                     return true;
                 } else {
-                    System.out.println("I am sorry book " + book.getName() + " is already borrowed.");
+                    System.out.println("I am sorry book " + item.getName() + " is already borrowed.");
                     return false;
                 }
             }
@@ -152,16 +152,16 @@ public class Library {
              int bookID,
              Reader reader
     ) {
-        for (Book book : this.books) {
-            if (book.getId() == bookID) {
-                if (!reader.searchingBook(book)) {
-                    System.out.println("User " + reader.getUsername() + " didn't borrow book " + book.getName());
+        for (LibraryItem item : this.items) {
+            if (item.getId() == bookID) {
+                if (!reader.searchingBook(item)) {
+                    System.out.println("User " + reader.getUsername() + " didn't borrow book " + item.getName());
                     return false;
                 }
 
-                book.setAvailable(true);
-                reader.returnBook(book);
-                System.out.println("Book " + book.getName() + " was returned successfully from reader: " + reader.getUsername());
+                item.setAvailable(true);
+                reader.returnBook(item);
+                System.out.println("Book " + item.getName() + " was returned successfully from reader: " + reader.getUsername());
                 return true;
             }
         }
@@ -173,7 +173,7 @@ public class Library {
     public void addBook(
             Book book
     ) {
-        this.books.add(book);
+        this.items.add(book);
         System.out.println("New book " + book.getName() + "was added to the Library");
     }
 }

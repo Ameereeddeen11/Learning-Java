@@ -1,11 +1,13 @@
 package Users;
 
 import LibraryItems.Book;
+import LibraryItems.LibraryItem;
+
 import java.util.ArrayList;
 
 public class Reader extends Users {
     // Declaration
-    private ArrayList<Book> borrowedBooks;
+    private ArrayList<LibraryItem> LibraryItem;
 
     // Author constructor
     public Reader(
@@ -13,35 +15,37 @@ public class Reader extends Users {
             String password
     ) {
         super(username, password);
+
+        this.LibraryItem = new ArrayList<LibraryItem>();
     };
 
     // Getters and Setters
-    public ArrayList<Book> getBorrowedBooks() {
-        return borrowedBooks;
+    public ArrayList<LibraryItem> getBorrowedBooks() {
+        return LibraryItem;
     }
 
     public void setBorrowedBooks(
-            ArrayList<Book> borrowedBooks
+            ArrayList<LibraryItem> borrowedBooks
     ) {
-        this.borrowedBooks = borrowedBooks;
+        this.LibraryItem = borrowedBooks;
     }
 
     // borrow and searching and return book
     public void borrowBook(
-            Book book
+            LibraryItem item
     ) {
-        this.borrowedBooks.add(book);
+        this.LibraryItem.add(item);
     }
 
     public boolean searchingBook(
-            Book book
+            LibraryItem item
     ) {
-        return this.borrowedBooks.contains(book);
+        return this.LibraryItem.contains(item);
     }
 
     public void returnBook(
-            Book book
+            LibraryItem item
     ) {
-        this.borrowedBooks.remove(book);
+        this.LibraryItem.remove(item);
     }
 };

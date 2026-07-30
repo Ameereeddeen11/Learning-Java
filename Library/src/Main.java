@@ -2,6 +2,7 @@ import Information.Address;
 import Information.Name;
 import LibraryItems.Book;
 import LibraryItems.Library;
+import LibraryItems.LibraryItem;
 import Users.Author;
 import Users.Reader;
 
@@ -100,6 +101,7 @@ public class Main {
         Book book1 = new Book(
                 library.getId(),
                 new int[]{author1.getId()},
+                true,
                 "Amir's book",
                 LocalDate.of(2026, 7, 19)
         );
@@ -107,6 +109,7 @@ public class Main {
         Book book2 = new Book(
                 library.getId(),
                 new int[]{author2.getId()},
+                true,
                 "R.U.R",
                 // I don't know the exact day the book was released, so I made up
                 LocalDate.of(1920, 10, 9)
@@ -115,6 +118,7 @@ public class Main {
         Book book3 = new Book(
                 library.getId(),
                 new int[]{author3.getId()},
+                false,
                 "All Quiet on the Western Front",
                 // I don't know the exact day the book was released, so I made up
                 LocalDate.of(1929, 1, 10)
@@ -172,8 +176,8 @@ public class Main {
                         break;
                     case 3:
                         System.out.println("Your books: ");
-                        for (Book book : loggedInReader.getBorrowedBooks()) {
-                            System.out.println("-" + book.getName() + " (ID: " + book.getId() + ")");
+                        for (LibraryItem item : loggedInReader.getBorrowedBooks()) {
+                            System.out.println("-" + item.getName() + " (ID: " + item.getId() + ")");
                         }
                         break;
                     case 4:
