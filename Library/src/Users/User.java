@@ -5,7 +5,7 @@ import Information.Name;
 
 import java.time.LocalDate;
 
-public abstract class Users {
+public abstract class User {
     // Declaration
     static int numberOfUsers = 0;
     protected int id;
@@ -15,7 +15,7 @@ public abstract class Users {
     protected String password;
     protected Address address;
 
-    public Users(
+    public User(
             String username,
             String password
     ) {

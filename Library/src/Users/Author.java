@@ -2,7 +2,7 @@ package Users;
 
 import Information.Name;
 
-public class Author extends Users{
+public class Author extends User {
     // Declaration
     private String title;
     private String aboutAuthor;

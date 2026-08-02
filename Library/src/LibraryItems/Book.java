@@ -33,7 +33,8 @@ public class Book extends LibraryItem implements Borrowable, Searchable {
     @Override
     public boolean borrowItem(Reader reader) {
         if (isAvailable) {
-            setAvailable(false);
+            this.setAvailable(false);
+            reader.borrowBook(this);
             return true;
         }
         return false;
@@ -41,8 +42,9 @@ public class Book extends LibraryItem implements Borrowable, Searchable {
 
     @Override
     public boolean returnItem(Reader reader) {
-        if (!isAvailable) {
-            setAvailable(true);
+        if (isAvailable) {
+            this.setAvailable(true);
+            reader.returnBook(this);
             return true;
         }
         return false;

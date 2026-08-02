@@ -1,13 +1,15 @@
 package LibraryItems;
 
+import Users.Author;
+
 import java.time.LocalDate;
 
 public abstract class LibraryItem {
     // Declaration
-    static int numberOfBooks = 0;
+    static int totalItemsCount = 0;
     protected int id;
     protected int idLibrary;
-    protected int[] idAuthors;
+    protected Author[] authors;
     protected String name;
     protected String aboutItem;
     protected LocalDate releaseDate;
@@ -17,14 +19,14 @@ public abstract class LibraryItem {
     // LibraryItem constructor
     public LibraryItem(
             int idLibrary,
-            int[] idAuthors,
+            Author[] authors,
             boolean isBorrowable,
             String name,
             LocalDate releaseDate
     ) {
-        this.id = ++numberOfBooks;
+        this.id = ++totalItemsCount;
         this.idLibrary = idLibrary;
-        this.idAuthors = idAuthors;
+        this.authors = authors;
         this.isBorrowable = isBorrowable;
         this.name = name;
         this.releaseDate = releaseDate;
@@ -48,12 +50,12 @@ public abstract class LibraryItem {
         this.idLibrary = idLibrary;
     }
 
-    public int[] getIdAuthors() {
-        return idAuthors;
+    public Author[] getAuthors() {
+        return authors;
     }
 
-    public void setIdAuthors(int[] idAuthors) {
-        this.idAuthors = idAuthors;
+    public void setAuthors(Author[] authors) {
+        this.authors = authors;
     }
 
     public String getName() {

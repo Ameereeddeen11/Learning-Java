@@ -40,11 +40,9 @@ public class Main {
 
         System.out.print("Enter your username: ");
         username = scanner.nextLine();
-        scanner.nextLine();
 
         System.out.print("Enter password: ");
         password = scanner.nextLine();
-        scanner.nextLine();
 
         login = library.loginReader(username, password);
 
@@ -125,9 +123,9 @@ public class Main {
         );
 
         // Adding books to Library
-        library.addBook(book1);
-        library.addBook(book2);
-        library.addBook(book3);
+        library.addItem(book1);
+        library.addItem(book2);
+        library.addItem(book3);
 
         // Welcome message
         System.out.println("----------------------");

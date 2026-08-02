@@ -1,10 +1,12 @@
 package LibraryItems;
 
 import Information.Address;
+import Services.Borrowable;
 import Users.Author;
 import Users.Reader;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Library {
     // Declaration
@@ -13,7 +15,7 @@ public class Library {
     private String name;
     private ArrayList<Author> authors;
     private ArrayList<Reader> readers;
-    private ArrayList<LibraryItem> items;
+    private List<LibraryItem> items;
     private Address address;
 
     // LibraryItems.Library constructor
@@ -27,7 +29,7 @@ public class Library {
         this.address = address;
 
         this.readers = new ArrayList<Reader>();
-        this.items = new ArrayList<LibraryItem>();
+        this.items = new ArrayList<>();
         this.authors = new ArrayList<Author>();
     }
 
@@ -72,7 +74,7 @@ public class Library {
         this.readers = readers;
     }
 
-    public ArrayList<LibraryItem> getBooks() {
+    public List<LibraryItem> getBooks() {
         return items;
     }
 
@@ -131,20 +133,36 @@ public class Library {
     ) {
         for (LibraryItem item : this.items) {
             if (item.getId() == bookID) {
-                if (item.isAvailable()) {
-                    item.setAvailable(false);
-                    reader.borrowBook(item);
+                // Check if the item implements the Borrowable interface
+                if (item instanceof Borrowable) {
+                    Borrowable borrowableItem = (Borrowable) item;
+                    // tell item to borrow itself! It handles the rest
+                    boolean success = borrowableItem.borrowItem(reader);
 
-                    // Message for user
-                    System.out.println("Book " + item.getName() + " was borrowed successfully reader: " + reader.getUsername());
-                    return true;
+                    if (success) {
+                        System.out.println(
+                                "Item " + item.getName()
+                                        + " was borrowed successfully by: "
+                                        + reader.getUsername()
+                        );
+                        return true;
+                    } else {
+                        System.out.println(
+                                "I am sorry " + item.getClass().getSimpleName()
+                                        + " " + item.getName()
+                                        + " is already borrowed."
+                        );
+                        return false;
+                    }
                 } else {
-                    System.out.println("I am sorry book " + item.getName() + " is already borrowed.");
+                    System.out.println(
+                            "I am sorry, item " + item.getName() + " is not a borrowable type of item."
+                    );
                     return false;
                 }
             }
         }
-        System.out.println("Book with ID: " + bookID + " wasn't found.");
+        System.out.println("Item with ID: " + bookID + " wasn't found.");
         return false;
     }
 
@@ -170,10 +188,10 @@ public class Library {
     }
 
     // add book
-    public void addBook(
-            Book book
+    public void addItem(
+            LibraryItem item
     ) {
-        this.items.add(book);
-        System.out.println("New book " + book.getName() + "was added to the Library");
+        this.items.add(item);
+        System.out.println("New book " + item.getName() + "was added to the Library");
     }
 }
